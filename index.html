@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Night Planner 🎬</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>🎬 Movie Night Planner</h1>
+
+  <!-- مرحله 1: Login -->
+  <div class="step" id="loginStep">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username (admin/guest)">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg" class="error"></p>
+  </div>
+
+  <!-- مرحله 2: Movie Selection -->
+  <div class="step" id="movieStep">
+    <h2>Choose Movie</h2>
+    <input type="text" id="name" placeholder="Your Name">
+    <select id="movieType">
+      <option value="">Select Movie Type</option>
+      <option value="standard">Standard ($5)</option>
+      <option value="3D">3D ($7)</option>
+      <option value="IMAX">IMAX ($10)</option>
+    </select>
+    <input type="number" id="tickets" placeholder="Number of tickets">
+    <label>
+      <input type="checkbox" id="snack"> Add Snacks ($3 per ticket)
+    </label>
+    <button onclick="calculateSubtotal()">Next</button>
+    <p id="movieMsg" class="error"></p>
+  </div>
+
+  <!-- مرحله 3: Split & Service Fee -->
+  <div class="step" id="splitStep">
+    <h2>Payment Split</h2>
+    <select id="people">
+      <option value="">Split Between</option>
+      <option value="1">1 Person</option>
+      <option value="2">2 People</option>
+      <option value="4">4 People</option>
+    </select>
+    <select id="serviceFee">
+      <option value="">Service Fee</option>
+      <option value="none">None (0%)</option>
+      <option value="small">Small (5%)</option>
+      <option value="high">High (10%)</option>
+    </select>
+    <button onclick="finalize()">Finish</button>
+    <p id="splitMsg" class="error"></p>
+  </div>
+
+  <!-- مرحله 4: نتیجه -->
+  <div class="step" id="resultStep">
+    <h2>Summary</h2>
+    <div id="result"></div>
+    <button onclick="resetApp()">Start Over</button>
+  </div>
+
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
